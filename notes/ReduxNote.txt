@@ -1,0 +1,67 @@
+redux should be used for global or shared state that multiple compoment need.
+** Store **
+We can have only one store for our entire application,which contain the entire state of our application
+# Action creater is a function which return actions
+=> createStore method takes a parameter which is reducer function
+=> 5 Responsibility of Store
+1.It's responsibile for holding application state.
+2. It's expose a method called getState(): it has a method getState() which allows to access to the current state in the store.Using this method we can easily get access to the current state.Whatever state we are having inside  the store,using this method we can easily access to that state
+3. Register listener via subscribe(listener): The store allows our application to register listner through subscribe().This subscribe method accept a function as its parameter and which is executed any time the state on the redux store changes.So this subscribe method will be executed whenever any changes in a state.So once a state is updated ,that updated value will be displayed in our application.
+4. It allows to update the state via dispatch(action):This dispatch method accept action as its parameters. If we want to make any changes in the state,we will be using dispatch method inside which will be passing our action as its parameters.
+5.Handles unregistering of listener via the function returned by subscribe(listener).we can also unsubscribe the store by calling the function that was returned by the subscribe method.
+
+** combineReducers**
+combineReducers takes an object as an argument where the keys are the names of the state properties, and the values are the reducer functions that manage those parts of the state.
+It returns a single reducer function that can be passed to the Redux store.
+When an action is dispatched, the rootReducer will call both reducers with their respective state slices and the action. Each reducer will handle the action independently and return their new state. The root Reducer will then form the new state object by combining the results.
+Important points:
+1. Each reducer is only responsible for its own slice of the state. The state parameter in each reducer is only the slice that corresponds to that reducer (e.g.,
+todos Reducer gets the state. todos slice).
+2. If an action is not handled by a particular reducer, it returns its current state (as per the default case).
+3. The names of the keys in the object passed to
+combineReducers will be the names of the state
+fields.
+
+
+=> mapStateToProps
+In Redux, mapStateToProps is a function used to select the part of the state that the connected component needs.
+It is called every time the store state changes.
+It receives the entire store state and should return an object of data that the component needs.
+The basic structure is:
+function mapStateToProps (state, [own Props])
+Where:
+• state is the entire Redux store state.
+• ownProps (optional) are the props passed to the
+component by its parent.
+The function returns an object that will be merged into the component's props.Extracts data from the Redux **store state** and passes it as **props** to a React component.
+Key Rules
+1. Must return a plain object (keys become component
+props).
+2. Should be fast (avoid expensive operations; use
+memoization if needed).
+3. Reacts to store updates: Automatically re-runs when state changes.
+Best Practices
+• Name it clearly: E.g., mapStateToProps (convention).
+• Keep it minimal: Only pass data the component
+actually needs.
+• Memoize expensive computations: Use libraries like
+reselect for derived data.
+• Avoid deep nesting: Prefer flat props for easier
+testing and maintenance.
+
+=> mapDispatchToProps
+It is a function (or an object) that connects Redux action creators to a React component, so that when called, the action is dispatched to the store.
+There are two common ways to use
+mapDispatchToProps:
+1. As a function that returns an object where each key is a prop that will be passed to the component, and the value is a function that dispatches an action.
+When mapDispatchToProps is a function, it is called
+with the dispatch function as its first argument.
+The function should return an object where each key is a prop name and the value is a function that dispatches an action.
+
+2. As an object where each key is an action creator, and
+React-Redux automatically binds each action creator
+with dispatch.
+If you pass an object for mapDispatchToProps,
+React-Redux will automatically bind each action creator
+with dispatch.
+This means that every function in the object will be Wrapped in a call to dispatch for you.
